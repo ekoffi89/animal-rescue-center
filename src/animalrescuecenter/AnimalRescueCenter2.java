@@ -152,4 +152,17 @@ public class RescueCenter
 		this.rescueName = rescueName;
 		animalCount = 4;
 	}
+
+	// getters
+	public String getRescueName();
+
+	{
+		return rescueName;
+	}
+
+	public int getAnimalCount();
+
+	{
+		return animalCount;
+	}
 }// end of class
