@@ -79,22 +79,23 @@ class Animal // blueprint, used to create animal objects
 	public static void determineWeightCategory(double[] weight, String[] weightCategory)
 	{
 		// M04 L15
-		if (weight <= 20)
-		{
-			System.out.println("Small");
-		} else if (weight <= 50)
-		{
-			System.out.println("Medium");
-		} else if (weight <= 100)
-		{
-			System.out.println("Large");
-		} else if (weight > 100)
-		{
-			System.out.println("Extra Large");
-		} else
-		{
-			System.out.println("Invalid");
-		}
+		for (int i = 0; i < weight.length; i++)
+			if (weight[i] <= 20)
+			{
+				System.out.println("Small");
+			} else if (weight[i] <= 50)
+			{
+				System.out.println("Medium");
+			} else if (weight[i] <= 100)
+			{
+				System.out.println("Large");
+			} else if (weight[i] > 100)
+			{
+				System.out.println("Extra Large");
+			} else
+			{
+				System.out.println("Invalid");
+			}
 	}
 
 	public static void displayAnimalSummary(String[]animalName, double[]animalWeight, String[]weightCategory, double[]dailyFoodAmount, double[]weeklyFoodAmount)
