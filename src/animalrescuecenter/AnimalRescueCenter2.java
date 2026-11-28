@@ -30,7 +30,7 @@ class Animal // blueprint, used to create animal objects
 	{ 100.00, 25.00, 420.00, 123.00 };
 	private double[] dailyFoodAmount =
 	{ 12.00, 4.00, 18.00, 5.00 };
-}
+	// all the instance variables
 
 	public Animal(String[] name, String[] species, double[] weight, double[] dailyFoodAmount) // the constructor
 	{
@@ -40,6 +40,7 @@ class Animal // blueprint, used to create animal objects
 		this.dailyFoodAmount = dailyFoodAmount;
 	}
 
+// start of getters
 	public String getName()
 	{
 		return name[0];
@@ -59,8 +60,9 @@ class Animal // blueprint, used to create animal objects
 	{
 		return dailyFoodAmount[0];
 	}
+// end of getters
 
-	public static double calculateWeeklyFoodAmount(double[] weeklyFoodAmount, double[] dailyFoodAmount)
+	public static double[] calculateWeeklyFoodAmount(double[] weeklyFoodAmount, double[] dailyFoodAmount)
 	{
 		for (int i = 0; i < dailyFoodAmount.length; i++)
 		{
@@ -68,13 +70,12 @@ class Animal // blueprint, used to create animal objects
 			{
 				weeklyFoodAmount[i] = dailyFoodAmount[i] * 7;
 				System.out.println(weeklyFoodAmount[i] + "cups");
-				return weeklyFoodAmount[i];
 			} else
 			{
 				System.out.println("invalid");
 			}
 		}
-	}
+	}return weeklyFoodAmount;
 
 	public static void determineWeightCategory(double[] weight, String[] weightCategory)
 	{
@@ -135,6 +136,20 @@ class Animal // blueprint, used to create animal objects
     {
     System.out.println("invalid");
     }
+    }
 
-}
-// end of class
+}// end of class
+
+public class RescueCenter
+{
+	private String rescueName;
+	private Animal[] animals;
+	private int animalCount;
+// all instance variables
+
+	public RescueCenter(String rescueName)// the constructor
+	{
+		this.rescueName = rescueName;
+		animalCount = 4;
+	}
+}// end of class
