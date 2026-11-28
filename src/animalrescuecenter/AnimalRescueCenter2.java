@@ -62,14 +62,17 @@ class Animal // blueprint, used to create animal objects
 
 	public static double calculateWeeklyFoodAmount(double[] weeklyFoodAmount, double[] dailyFoodAmount)
 	{
-		if (dailyFoodAmount[i] > 0)
+		for (int i = 0; i < dailyFoodAmount.length; i++)
 		{
-			weeklyFoodAmount = dailyFoodAmount[i] * 7;
-			System.out.println(weeklyFoodAmount[i] + "cups");
-			return weeklyFoodAmount;
-		} else
-		{
-			System.out.println("invalid");
+			if (dailyFoodAmount[i] > 0)
+			{
+				weeklyFoodAmount[i] = dailyFoodAmount[i] * 7;
+				System.out.println(weeklyFoodAmount[i] + "cups");
+				return weeklyFoodAmount[i];
+			} else
+			{
+				System.out.println("invalid");
+			}
 		}
 	}
 
