@@ -60,4 +60,77 @@ class Animal // blueprint, used to create animal objects
 		return dailyFoodAmount[0];
 	}
 
-}// end of class
+	public static double calculateWeeklyFoodAmount(double[] weeklyFoodAmount, double[] dailyFoodAmount)
+	{
+		if (dailyFoodAmount[i] > 0)
+		{
+			weeklyFoodAmount = dailyFoodAmount[i] * 7;
+			System.out.println(weeklyFoodAmount[i] + "cups");
+			return weeklyFoodAmount;
+		} else
+		{
+			System.out.println("invalid");
+		}
+	}
+
+	public static void determineWeightCategory(double[] weight, String[] weightCategory)
+	{
+		// M04 L15
+		if (weight <= 20)
+		{
+			System.out.println("Small");
+		} else if (weight <= 50)
+		{
+			System.out.println("Medium");
+		} else if (weight <= 100)
+		{
+			System.out.println("Large");
+		} else if (weight > 100)
+		{
+			System.out.println("Extra Large");
+		} else
+		{
+			System.out.println("Invalid");
+		}
+	}
+
+	public static void displayAnimalSummary(String[]animalName, double[]animalWeight, String[]weightCategory, double[]dailyFoodAmount, double[]weeklyFoodAmount)
+    {
+    if (animalName has no spaces)
+    // find out how to write this in code
+    System.out.println(animalName);
+    else { System.out.println("invalid. Name must be one word. No spaces.");
+    }
+    if (animalWeight > 0)
+    {
+    System.out.println(animalWeight);
+    }
+    else (animalWeight < 0);
+    {
+    System.out.println("Invalid. Weight must be more than 0.");
+    }
+    if (dailyFoodAmount > 0)
+    {
+    System.out.println(dailyFoodAmount + "cups");
+    }
+    else (dailyFoodAmount < 0);
+    {
+    System.out.println("Invalid. Food amount must be greater than 0.");
+    }
+    if (weightCategory = small,medium,large,extra large)
+    // find out how to write this in code
+    {
+    System.out.println(weightCategory);
+    }
+    else System.out.println("invalid.");
+    if (weeklyFoodAmount > 0)
+    {
+    System.out.println(weeklyfoodAmount);
+    }
+    else (weeklyFoodAmount < 0);
+    {
+    System.out.println("invalid");
+    }
+
+}
+// end of class
