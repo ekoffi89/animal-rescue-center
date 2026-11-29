@@ -152,14 +152,14 @@ public class RescueCenter
 	}
 
 	// getters
-	public String getRescueName();
+	public String getRescueName()
 
 	{
 		return rescueName;
 
 	}
 
-	public int getAnimalCount();
+	public int getAnimalCount()
 
 	{
 		return animalCount;
@@ -175,13 +175,14 @@ public class RescueCenter
 	public static double calculateTotalWeeklyFood(double totalWeeklyFood, double[] weeklyFoodAmount)
 	{
 		totalWeeklyFood = 0;
-		for (int weeklyFoodAmount = 0; weeklyFoodAmount[i] < weeklyFoodAmount; weeklyFoodAmount++)
+		for (int i = 0; i < weeklyFoodAmount; i++)
 		// make sure this is how you do it
 		// L10 slide 31 says not to use doubles in for loops, and to use int instead.
 		{
 			totalWeeklyFood = totalWeeklyFood + weeklyFoodAmount[i];
 		}
 		System.out.println(totalWeeklyFood);
+		return totalWeeklyFood;
 	}
 
 	// User Story 8: Calculate Average Daily Food Amount
