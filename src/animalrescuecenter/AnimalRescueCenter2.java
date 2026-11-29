@@ -14,25 +14,23 @@ public class AnimalRescueCenter2
 	 */
 	public static void main(String[] args)
 	{
-		System.out.println("Hello! Welcome to Animal Rescue Center!");
-
+		Animal animal1 = new Animal("Ephraim", "Dog", 100.0, 12.0);
+		Animal animal2 = new Animal("Moises", "Cat", 25.0, 4.0);
+		Animal animal3 = new Animal("Abraham", "Elephant", 420.0, 18.0);
+		Animal animal4 = new Animal("Lauren", "Monkey", 123.0, 5.0);
 	}// end of main
 
 }// end of class
 
 class Animal // blueprint, used to create animal objects
 {
-	private String[] name =
-	{ "Ephraim", "Moises", "Abraham", "Lauren" };
-	private String[] species =
-	{ "Dog", "Cat", "Elephant", "Monkey" };
-	private double[] weight =
-	{ 100.00, 25.00, 420.00, 123.00 };
-	private double[] dailyFoodAmount =
-	{ 12.00, 4.00, 18.00, 5.00 };
+	private String name;
+	private String species;
+	private double weight;
+	private double dailyFoodAmount;
 	// all the instance variables
 
-	public Animal(String[] name, String[] species, double[] weight, double[] dailyFoodAmount) // the constructor
+	public Animal(String name, String species, double weight, double dailyFoodAmount) // the constructor
 	{
 		this.name = name;
 		this.species = species;
@@ -158,6 +156,7 @@ public class RescueCenter
 
 	{
 		return rescueName;
+
 	}
 
 	public int getAnimalCount();
@@ -165,4 +164,51 @@ public class RescueCenter
 	{
 		return animalCount;
 	}
+
+	public void displayAnimalResults();
+
+	{
+
+	}
+
+	// User Story 7: Calculate Total Weekly Food Required
+	public static double calculateTotalWeeklyFood(double totalWeeklyFood, double[] weeklyFoodAmount)
+	{
+		totalWeeklyFood = 0;
+		for (int weeklyFoodAmount = 0; weeklyFoodAmount[i] < weeklyFoodAmount; weeklyFoodAmount++)
+		// make sure this is how you do it
+		// L10 slide 31 says not to use doubles in for loops, and to use int instead.
+		{
+			totalWeeklyFood = totalWeeklyFood + weeklyFoodAmount[i];
+		}
+		System.out.println(totalWeeklyFood);
+	}
+
+	// User Story 8: Calculate Average Daily Food Amount
+	public static double calculateAverageDailyFood(double[] dailyFoodAmount)
+
+		{
+		for (double[]dailyFoodAmount)
+		int numOfAnimals = 5;
+		double totalDailyFoodAmount = double[]dailyFoodAmount / numOfAnimals;
+		// FIND OUT HOW TO WRITE THIS IN CODE (CORRECTLY)
+		System.out.println(totalDailyFoodAmount);
+	    if (totalDailyFoodAmount < 0);
+	    System.out.println("Invalid");
+		}
+
+	// User Story 9: List Animals at or Above Average Daily Food Amount
+	public static void displayAnimalsAtOrAboveAverage(String[] animalName, double[] totalFood, double averageFoodAmount)
+
+		{
+		for (averageFoodAmount)
+		if (dailyFoodAmount >= averageFoodAmount)
+		{
+		System.out.println(animalName + dailyFoodAmount + "cups");
+		}
+		else
+		{
+		System.out.println("No animals above or at average");
+		}
+		}
 }// end of class
