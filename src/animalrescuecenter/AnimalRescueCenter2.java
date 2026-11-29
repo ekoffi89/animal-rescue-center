@@ -103,6 +103,11 @@ public class AnimalRescueCenter2
 		System.out.println("Displays each animal's weight category and weekly food");
 		System.out.println("Calculates average daily and total weekly food");
 		System.out.println("Writes rescue information and analysis to a file");
+
+		Animal animal1 = new Animal("Ephraim", "Dog", 100.0, 12.0);
+		Animal animal2 = new Animal("Moises", "Cat", 25.0, 4.0);
+		Animal animal3 = new Animal("Abraham", "Elephant", 420.0, 18.0);
+		Animal animal4 = new Animal("Lauren", "Monkey", 123.0, 5.0);
 	}
 }
 
@@ -261,7 +266,13 @@ public class RescueCenter
 	public void addAnimal(Animal animal);
 
 	{
-
+		for (int i = 0; i < animalCount; i++)
+		{
+			System.out.println("name:" + Animal.getName());
+			System.out.println("species:" + Animal.getSpecies());
+			System.out.println("weight:" + Animal.getWeight());
+			System.out.println("daily food:" + Animal.getDailyFoodAmount());
+		}
 	}
 
 	public void displayAnimalResults();
@@ -314,4 +325,10 @@ public class RescueCenter
 		System.out.println("No animals above or at average");
 		}
 		}
+
+	public void writeAnimalsToFile(String outputFile) throws FileNotFoundException
+	{
+		PrintWriter writer = new PrintWriter(outputFile);
+
+	}
 }// end of class
