@@ -3,24 +3,116 @@
  */
 package animalrescuecenter;
 
-/**
- * 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
+/*
+ * Name: [Your Name]
+ * Class: CS1050
+ * Description: Animal Rescue Center Analysis - Iteration 02
  */
 public class AnimalRescueCenter2
-{// start of class
-
-	/**
-	 * @param args
-	 */
+{
 	public static void main(String[] args)
 	{
-		Animal animal1 = new Animal("Ephraim", "Dog", 100.0, 12.0);
-		Animal animal2 = new Animal("Moises", "Cat", 25.0, 4.0);
-		Animal animal3 = new Animal("Abraham", "Elephant", 420.0, 18.0);
-		Animal animal4 = new Animal("Lauren", "Monkey", 123.0, 5.0);
-	}// end of main
+		displayProgramSummary();
 
-}// end of class
+		// ===== TEST 1 =====
+		String fileName = "rescue1.txt";
+		try
+		{
+			RescueCenter rescue = new RescueCenter("Happy Tails Rescue", 5);
+			System.out.println("\nReading file: " + fileName);
+			rescueSetUp(fileName, rescue);
+			runAnalysis(rescue);
+			System.out.println("\nEnding Analysis for: " + rescue.getRescueName());
+			System.out.println("\n");
+		} catch (FileNotFoundException exception)
+		{
+			System.out.println("Error: Unable to find file " + fileName);
+		}
+
+		displayProgramSummary();
+
+		// ===== TEST 2 =====
+		fileName = "rescue2.txt";
+		try
+		{
+			RescueCenter rescue = new RescueCenter("Second Chance Rescue", 3);
+			System.out.println("\nReading file: " + fileName);
+			rescueSetUp(fileName, rescue);
+			runAnalysis(rescue);
+			System.out.println("\n");
+		} catch (FileNotFoundException exception)
+		{
+			System.out.println("Error: Unable to find file " + fileName);
+		}
+
+		System.out.println("\nEnd of program");
+	}
+
+	// ================= SETUP =================
+	public static void rescueSetUp(String fileName, RescueCenter rescue) throws FileNotFoundException
+	{
+		File inputFile = new File(fileName);
+		Scanner fileScanner = new Scanner(inputFile);
+
+		while (fileScanner.hasNext())
+		{
+			// Add code to read the values from the file
+			// Implement using lecture and Dealership Example
+			String name = fileScanner.next();
+			String species = fileScanner.next();
+			double weight = fileScanner.nextDouble();
+			double dailyFoodAmount = fileScanner.nextDouble();
+
+			Animal animal = new Animal(name, species, weight, dailyFoodAmount);
+			rescue.addAnimal(animal);
+		}
+
+		fileScanner.close();
+	}
+
+	// ================= ANALYSIS =================
+	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException
+	{
+		rescue.displayAnimalResults();
+
+		System.out.println("\n========== " + rescue.getRescueName() + " Food Analysis ==========");
+		System.out.println("Total number of animals: " + rescue.getAnimalCount());
+		System.out.printf("Total weekly food required: %.2f cups%n", rescue.calculateTotalWeeklyFood());
+
+		double average = rescue.calculateAverageDailyFood();
+		System.out.printf("Average daily food amount: %.2f cups%n", average);
+		rescue.displayAnimalsAtOrAboveAverageDailyFood(average);
+		System.out.println("========================================");
+
+		String outputFileName = rescue.getRescueName().replace(" ", "") + ".txt";
+		rescue.writeAnimalsToFile(outputFileName);
+	}
+
+	// ================= DISPLAY =================
+	public static void displayProgramSummary()
+	{
+		System.out.println("**************************************");
+		System.out.println("Animal Rescue Center Analysis");
+		System.out.println("**************************************");
+		System.out.println("Reads animal information from a text file");
+		System.out.println("Displays each animal's weight category and weekly food");
+		System.out.println("Calculates average daily and total weekly food");
+		System.out.println("Writes rescue information and analysis to a file");
+	}
+}
+
+//================= ANIMAL CLASS =================
+//After independently implementing and testing the Animal class,
+//add your completed Animal class below.
+
+//================= RESCUE CENTER CLASS =================
+//After independently implementing and testing each RescueCenter
+//method, add your completed RescueCenter class below.
 
 class Animal // blueprint, used to create animal objects
 {
@@ -60,21 +152,6 @@ class Animal // blueprint, used to create animal objects
 	}
 // end of getters
 
-	public static double[] calculateWeeklyFoodAmount(double[] weeklyFoodAmount, double[] dailyFoodAmount)
-	{
-		for (int i = 0; i < dailyFoodAmount.length; i++)
-		{
-			if (dailyFoodAmount[i] > 0)
-			{
-				weeklyFoodAmount[i] = dailyFoodAmount[i] * 7;
-				System.out.println(weeklyFoodAmount[i] + "cups");
-			} else
-			{
-				System.out.println("invalid");
-			}
-		}
-	}return weeklyFoodAmount;
-
 	public static void determineWeightCategory(double[] weight, String[] weightCategory)
 	{
 		// M04 L15
@@ -95,6 +172,22 @@ class Animal // blueprint, used to create animal objects
 			{
 				System.out.println("Invalid");
 			}
+	}
+
+	public static double[] calculateWeeklyFoodAmount(double[] weeklyFoodAmount, double[] dailyFoodAmount)
+	{
+		for (int i = 0; i < dailyFoodAmount.length; i++)
+		{
+			if (dailyFoodAmount[i] > 0)
+			{
+				weeklyFoodAmount[i] = dailyFoodAmount[i] * 7;
+				System.out.println(weeklyFoodAmount[i] + "cups");
+			} else
+			{
+				System.out.println("invalid");
+				return weeklyFoodAmount;
+			}
+		}
 	}
 
 	public static void displayAnimalSummary(String[]animalName, double[]animalWeight, String[]weightCategory, double[]dailyFoodAmount, double[]weeklyFoodAmount)
@@ -165,6 +258,12 @@ public class RescueCenter
 		return animalCount;
 	}
 
+	public void addAnimal(Animal animal);
+
+	{
+
+	}
+
 	public void displayAnimalResults();
 
 	{
@@ -172,7 +271,7 @@ public class RescueCenter
 	}
 
 	// User Story 7: Calculate Total Weekly Food Required
-	public static double calculateTotalWeeklyFood(double totalWeeklyFood, double[] weeklyFoodAmount)
+	public static double calculateTotalWeeklyFood()
 	{
 		totalWeeklyFood = 0;
 		for (int i = 0; i < weeklyFoodAmount; i++)
@@ -188,15 +287,18 @@ public class RescueCenter
 	// User Story 8: Calculate Average Daily Food Amount
 	public static double calculateAverageDailyFood(double[] dailyFoodAmount)
 
+	{
+		for (int i = 0; i < dailyFoodAmount; i++)
 		{
-		for (double[]dailyFoodAmount)
-		int numOfAnimals = 5;
-		double totalDailyFoodAmount = double[]dailyFoodAmount / numOfAnimals;
-		// FIND OUT HOW TO WRITE THIS IN CODE (CORRECTLY)
-		System.out.println(totalDailyFoodAmount);
-	    if (totalDailyFoodAmount < 0);
-	    System.out.println("Invalid");
+
+			int numOfAnimals = 5;
+			double totalDailyFoodAmount = dailyFoodAmount / numOfAnimals;
 		}
+		System.out.println(totalDailyFoodAmount);
+		if (totalDailyFoodAmount < 0)
+			;
+		System.out.println("Invalid");
+	}
 
 	// User Story 9: List Animals at or Above Average Daily Food Amount
 	public static void displayAnimalsAtOrAboveAverage(String[] animalName, double[] totalFood, double averageFoodAmount)
