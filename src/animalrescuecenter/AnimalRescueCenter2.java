@@ -344,7 +344,9 @@ public class RescueCenter
 		writer.println("Weekly Food Required:" + weeklyFoodAmount + "cups");
 		writer.println("Average daily food amount" + dailyFoodAmount);
 		writer.println("Animals at or aboce the average daily food amount");
+		String absoluteFilePath = gradeFile.getAbsolutePath();
 		writer.close();
 		// M05 L23
 	}
+
 }// end of class
