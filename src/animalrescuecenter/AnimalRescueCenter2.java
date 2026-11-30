@@ -14,6 +14,7 @@ import java.util.Scanner;
  * Description: Animal Rescue Center Analysis - Iteration 02
  */
 public class AnimalRescueCenter2
+// main class
 {
 	public static void main(String[] args)
 	{
@@ -120,6 +121,9 @@ public class AnimalRescueCenter2
 //method, add your completed RescueCenter class below.
 
 class Animal // blueprint, used to create animal objects
+// represents an individual animal and their attributes.
+// private instance variables to protect the data
+// constructor to initialize the info of each animal
 {
 	private String name;
 	private String species;
@@ -158,6 +162,7 @@ class Animal // blueprint, used to create animal objects
 // end of getters
 
 	public static void determineWeightCategory(double[] weight, String[] weightCategory)
+	// determine the weight category for each animal
 	{
 		// M04 L15
 		for (int i = 0; i < weight.length; i++)
@@ -180,6 +185,7 @@ class Animal // blueprint, used to create animal objects
 	}
 
 	public static double[] calculateWeeklyFoodAmount(double[] weeklyFoodAmount, double[] dailyFoodAmount)
+	// Calculate each animal's weekly food amount
 	{
 		for (int i = 0; i < dailyFoodAmount.length; i++)
 		{
@@ -190,13 +196,15 @@ class Animal // blueprint, used to create animal objects
 			} else
 			{
 				System.out.println("invalid");
-				return weeklyFoodAmount;
+
 			}
 		}
+		return dailyFoodAmount;
 	}
 
 	public static void displayAnimalSummary(String[]animalName, double[]animalWeight, String[]weightCategory, double[]dailyFoodAmount, double[]weeklyFoodAmount)
-    {
+    // Displays the information for every animal
+	{
     if (animalName has no spaces)
     // find out how to write this in code
     System.out.println(animalName);
@@ -237,6 +245,9 @@ class Animal // blueprint, used to create animal objects
 }// end of class
 
 public class RescueCenter
+// class that will allow animals to be added while respecting the amount of animals that can be at the center.
+// Displays animal info, calculated total weekly food and average daily food, and highlights the animals eating at or above the average
+// writes animal info to an output file
 {
 	private String rescueName;
 	private Animal[] animals;
@@ -281,7 +292,7 @@ public class RescueCenter
 
 	}
 
-	// User Story 7: Calculate Total Weekly Food Required
+	// calculates all the weekly food required
 	public static double calculateTotalWeeklyFood()
 	{
 		totalWeeklyFood = 0;
@@ -295,7 +306,7 @@ public class RescueCenter
 		return totalWeeklyFood;
 	}
 
-	// User Story 8: Calculate Average Daily Food Amount
+	// Calculate Average Daily Food Amount
 	public static double calculateAverageDailyFood(double[] dailyFoodAmount)
 
 	{
@@ -314,21 +325,26 @@ public class RescueCenter
 	// User Story 9: List Animals at or Above Average Daily Food Amount
 	public static void displayAnimalsAtOrAboveAverage(String[] animalName, double[] totalFood, double averageFoodAmount)
 
-		{
-		for (averageFoodAmount)
+	{
 		if (dailyFoodAmount >= averageFoodAmount)
 		{
-		System.out.println(animalName + dailyFoodAmount + "cups");
-		}
-		else
+			System.out.println(animalName + dailyFoodAmount + "cups");
+		} else
 		{
-		System.out.println("No animals above or at average");
+			System.out.println("No animals above or at average");
 		}
-		}
+	}
 
 	public void writeAnimalsToFile(String outputFile) throws FileNotFoundException
+	// writes all animal details to a file
 	{
 		PrintWriter writer = new PrintWriter(outputFile);
-
+		writer.println("Welcome to" + rescueName);
+		writer.println("Animal Count:" + animalCount);
+		writer.println("Weekly Food Required:" + weeklyFoodAmount + "cups");
+		writer.println("Average daily food amount" + dailyFoodAmount);
+		writer.println("Animals at or aboce the average daily food amount");
+		writer.close();
+		// M05 L23
 	}
 }// end of class
