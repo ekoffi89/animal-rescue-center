@@ -152,12 +152,12 @@ class Animal // blueprint, used to create animal objects
 
 	public double getWeight()
 	{
-		return weight[0];
+		return weight[i];
 	}
 
 	public double getDailyFoodAmount()
 	{
-		return dailyFoodAmount[0];
+		return dailyFoodAmount[i];
 	}
 // end of getters
 
