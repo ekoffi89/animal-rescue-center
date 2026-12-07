@@ -109,6 +109,8 @@ public class AnimalRescueCenter2
 		Animal animal2 = new Animal("Moises", "Cat", 25.0, 4.0);
 		Animal animal3 = new Animal("Abraham", "Elephant", 420.0, 18.0);
 		Animal animal4 = new Animal("Lauren", "Monkey", 123.0, 5.0);
+		
+		Animal animal[] = new Animal[4]
 	}
 }
 
@@ -250,7 +252,7 @@ public class RescueCenter
 // writes animal info to an output file
 {
 	private String rescueName;
-	private Animal[] animals;
+	private Animal[] animals = new Animal[4];
 	private int animalCount;
 // all instance variables
 
